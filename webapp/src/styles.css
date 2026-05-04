@@ -1,0 +1,127 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --tg-bg: #f5efe7;
+  --tg-text: #0f172a;
+  --tg-hint: #64748b;
+  --tg-card: rgba(255, 255, 255, 0.88);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --theme-color: #d67c1f;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+  font-family: "Manrope", sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(214, 124, 31, 0.12), transparent 32%),
+    linear-gradient(180deg, #f6f2eb 0%, #efe8de 100%);
+  color: var(--tg-text);
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+@layer components {
+  .field {
+    @apply block w-full min-w-0 rounded-[18px] border border-slate-200 bg-white px-4 py-3 text-sm leading-5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:ring-4 focus:ring-brand-100;
+    min-height: 50px;
+  }
+
+  .panel {
+    @apply w-full max-w-full rounded-[22px] border border-slate-200/70 bg-white/90 p-4 shadow-[0_18px_60px_rgba(15,23,42,0.08)] sm:rounded-[26px] sm:p-5 lg:p-6;
+  }
+
+  .section-title {
+    @apply mt-2 text-xl font-bold text-slate-950 sm:text-2xl;
+  }
+
+  .section-text {
+    @apply mt-2 text-sm leading-6 text-slate-500;
+  }
+
+  .theme-button {
+    background: linear-gradient(135deg, var(--theme-color), color-mix(in srgb, var(--theme-color) 62%, black));
+    box-shadow: 0 18px 40px color-mix(in srgb, var(--theme-color) 35%, transparent);
+  }
+
+  .theme-button:hover {
+    filter: brightness(0.96);
+  }
+
+  .theme-tab-active {
+    background-color: var(--theme-color);
+    box-shadow: 0 16px 34px color-mix(in srgb, var(--theme-color) 35%, transparent);
+  }
+
+  .admin-shell {
+    background:
+      radial-gradient(circle at top left, rgba(214, 124, 31, 0.22), transparent 32%),
+      radial-gradient(circle at right, rgba(255, 255, 255, 0.18), transparent 22%),
+      linear-gradient(180deg, #f4ede4 0%, #efe5d7 36%, #efe8de 100%);
+  }
+
+  .admin-card {
+    @apply rounded-[28px] border border-[#eadfce] bg-white/90 p-5 shadow-[0_24px_80px_rgba(15,23,42,0.10)] backdrop-blur sm:p-6;
+  }
+}
+
+textarea.field {
+  min-height: 108px;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background:
+      radial-gradient(circle at top, rgba(214, 124, 31, 0.18), transparent 25%),
+      linear-gradient(180deg, #101827 0%, #172033 100%);
+  }
+}
